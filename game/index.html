@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glimmerdeep — a maze of light and greed</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== Title screen ===== -->
+  <section id="screen-title" class="screen screen--visible">
+    <div class="title-card">
+      <div class="title-card__glow" aria-hidden="true"></div>
+      <h1 class="game-title">GLIMMERDEEP</h1>
+      <p class="game-tagline">Delve the dark. Gather the gems. Find the way home.</p>
+      <ul class="title-facts">
+        <li>Every maze is generated fresh, and grows deeper each level</li>
+        <li>Your lantern only shows so far — the map fills in as you explore</li>
+        <li>Gems add to your haul; the exit is sealed until you hold the key</li>
+      </ul>
+      <button id="btn-start-title" class="btn btn--primary btn--big" type="button">Begin the delve</button>
+      <p class="title-hint">…or just start walking. <b>WASD</b> / <b>arrows</b> / <b>click anywhere on the map</b>.</p>
+    </div>
+  </section>
+
+  <!-- ===== Playing screen ===== -->
+  <section id="screen-play" class="screen">
+    <header class="hud" id="hud">
+      <div class="hud__brand" title="Glimmerdeep">✦ Glimmerdeep</div>
+      <div class="hud__stats">
+        <div class="stat stat--level" title="Current level">
+          <span class="stat__label">Level</span>
+          <span class="stat__value" id="hud-level">1</span>
+        </div>
+        <div class="stat stat--time" title="Elapsed time">
+          <span class="stat__label">Time</span>
+          <span class="stat__value" id="hud-time">0:00.0</span>
+        </div>
+        <div class="stat stat--steps" title="Steps taken">
+          <span class="stat__label">Steps</span>
+          <span class="stat__value" id="hud-steps">0</span>
+        </div>
+        <div class="stat stat--gems" title="Gems collected">
+          <span class="stat__label">Gems</span>
+          <span class="stat__value" id="hud-gems">0 / 0</span>
+        </div>
+        <div class="stat stat--best" title="Best time for this level">
+          <span class="stat__label">Best</span>
+          <span class="stat__value" id="hud-best">—</span>
+        </div>
+      </div>
+      <div class="hud__actions">
+        <button id="btn-restart" class="btn" type="button" title="Restart this level (R)">Restart</button>
+        <button id="btn-mute" class="btn" type="button" title="Mute / unmute sounds (M)" aria-pressed="false">🔊 Sound</button>
+      </div>
+    </header>
+
+    <div class="stage">
+      <canvas id="game-canvas" width="960" height="640" aria-label="Maze view"></canvas>
+    </div>
+
+    <footer class="help" id="help">
+      <b>Move</b> WASD / arrows &nbsp;·&nbsp; <b>Travel</b> click a floor tile to auto-path there &nbsp;·&nbsp;
+      <b>Restart</b> R &nbsp;·&nbsp; <b>Mute</b> M
+    </footer>
+  </section>
+
+  <!-- ===== Win overlay ===== -->
+  <div id="overlay-win" class="overlay" hidden>
+    <div class="overlay__card">
+      <div class="overlay__crest" aria-hidden="true">✦</div>
+      <h2 class="overlay__title" id="win-title">Level cleared!</h2>
+      <p class="overlay__subtitle" id="win-subtitle">The lanternlight swells. The deep calls again…</p>
+      <dl class="results" id="win-results">
+        <div class="results__row"><dt>Time</dt><dd id="win-time">0:00.0</dd></div>
+        <div class="results__row"><dt>Steps</dt><dd id="win-steps">0</dd></div>
+        <div class="results__row"><dt>Gems</dt><dd id="win-gems">0 / 0</dd></div>
+        <div class="results__row results__row--score"><dt>Score</dt><dd id="win-score">0</dd></div>
+      </dl>
+      <p class="overlay__record" id="win-record" hidden>★ New best time!</p>
+      <div class="overlay__actions">
+        <button id="btn-next" class="btn btn--primary" type="button">Descend deeper →</button>
+        <button id="btn-replay" class="btn" type="button">Replay this level</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
